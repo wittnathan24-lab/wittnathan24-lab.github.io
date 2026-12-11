@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Initiation à la DRH — Cours complet</title>
+<style>
+  :root{
+    --bg:#f7f6f2; --card:#ffffff; --ink:#1f2328; --muted:#5b6470;
+    --accent:#2f5d8a; --accent-soft:#e6eef6; --ok:#2e7d4f; --ok-soft:#e5f3ea;
+    --warn:#a5641b; --warn-soft:#fbf0e2; --line:#e3e1da; --radius:12px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:16.5px}
+  header.hero{background:linear-gradient(135deg,#1f3f5f,#2f5d8a);color:#fff;padding:48px 20px 40px}
+  .wrap{max-width:900px;margin:0 auto;padding:0 20px}
+  .hero h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15}
+  .hero p{margin:0;opacity:.9;max-width:640px}
+  .hero .meta{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);padding:4px 12px;border-radius:999px;font-size:.85rem}
+  nav.toc{position:sticky;top:0;z-index:10;background:rgba(247,246,242,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+  nav.toc .wrap::-webkit-scrollbar{display:none}
+  nav.toc a{flex:0 0 auto;text-decoration:none;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;font-size:.85rem;font-weight:600;white-space:nowrap}
+  nav.toc a:hover{background:var(--accent);color:#fff}
+  #progress{position:fixed;top:0;left:0;height:3px;background:#e0a03a;width:0;z-index:20}
+  main{padding:28px 0 60px}
+  section.module{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px 24px;margin-bottom:22px;scroll-margin-top:64px}
+  .num{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+  h2{margin:0 0 14px;font-size:1.5rem;line-height:1.25}
+  h3{margin:22px 0 8px;font-size:1.1rem}
+  p{margin:0 0 12px}
+  ul,ol{margin:0 0 12px;padding-left:22px}
+  li{margin-bottom:4px}
+  .objectifs{background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:.95rem}
+  .objectifs strong{color:var(--accent)}
+  .box{border-left:4px solid var(--accent);background:#f3f6f9;padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:.95rem}
+  .box.ok{border-color:var(--ok);background:var(--ok-soft)}
+  .box.warn{border-color:var(--warn);background:var(--warn-soft)}
+  .box b.t{display:block;margin-bottom:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}
+  .tile{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fcfcfa}
+  .tile h4{margin:0 0 6px;font-size:1rem;color:var(--accent)}
+  .tile p{margin:0;font-size:.92rem;color:var(--muted)}
+  .table-wrap{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;width:100%;font-size:.93rem;min-width:460px}
+  th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+  th{background:var(--accent-soft);color:#1f3f5f}
+  tr:nth-child(even) td{background:#fbfbf8}
+  .steps{counter-reset:s;list-style:none;padding:0}
+  .steps li{counter-increment:s;position:relative;padding:8px 0 8px 44px;border-bottom:1px dashed var(--line)}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+  .formula{font-family:ui-monospace,Consolas,monospace;background:#1f2328;color:#f0f0f0;padding:10px 14px;border-radius:8px;font-size:.9rem;overflow-x:auto;margin:8px 0 12px}
+  /* Quiz */
+  .q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:12px}
+  .q p.qt{font-weight:600;margin-bottom:10px}
+  .q label{display:block;padding:8px 10px;border-radius:8px;cursor:pointer;margin-bottom:4px;border:1px solid transparent}
+  .q label:hover{background:#f3f6f9}
+  .q input{margin-right:8px}
+  .q label.good{background:var(--ok-soft);border-color:var(--ok)}
+  .q label.bad{background:#fbe6e6;border-color:#b23b3b}
+  .q .expl{display:none;font-size:.9rem;color:var(--muted);margin-top:8px}
+  .q.done .expl{display:block}
+  button{font:inherit;background:var(--accent);color:#fff;border:0;padding:10px 18px;border-radius:8px;cursor:pointer;font-weight:600}
+  button.sec{background:#fff;color:var(--accent);border:1px solid var(--accent)}
+  #score{font-weight:700;margin-left:12px}
+  dl.gloss{display:grid;grid-template-columns:minmax(120px,190px) 1fr;gap:8px 16px;margin:0}
+  dl.gloss dt{font-weight:700;color:var(--accent)}
+  dl.gloss dd{margin:0;color:var(--ink)}
+  @media (max-width:560px){
+    section.module{padding:20px 16px}
+    dl.gloss{grid-template-columns:1fr}
+    dl.gloss dd{margin-bottom:8px}
+  }
+  footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 20px 40px}
+  .check{list-style:none;padding-left:0}
+  .check li::before{content:"✓ ";color:var(--ok);font-weight:700}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <h1>Initiation à la Direction des Ressources Humaines</h1>
+    <p>Un cours complet pour comprendre ce que fait une DRH, les règles essentielles du droit du travail français et les outils du quotidien RH.</p>
+    <div class="meta">
+      <span class="pill">10 modules</span>
+      <span class="pill">≈ 2 h de lecture</span>
+      <span class="pill">Niveau débutant</span>
+      <span class="pill">Quiz final</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#m1">1. Fonction RH</a>
+    <a href="#m2">2. Cadre juridique</a>
+    <a href="#m3">3. Contrats</a>
+    <a href="#m4">4. Temps de travail</a>
+    <a href="#m5">5. Admin & paie</a>
+    <a href="#m6">6. Recrutement</a>
+    <a href="#m7">7. Compétences</a>
+    <a href="#m8">8. Rémunération</a>
+    <a href="#m9">9. Dialogue social & QVCT</a>
+    <a href="#m10">10. Pilotage</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#glossaire">Glossaire</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- MODULE 1 -->
+<section class="module" id="m1">
+  <span class="num">Module 1</span>
+  <h2>Qu'est-ce que la fonction RH ?</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> comprendre le rôle de la DRH, ses grandes missions et la manière dont elle est organisée.</div>
+
+  <p>La <b>Direction des Ressources Humaines (DRH)</b> gère tout ce qui concerne les personnes qui travaillent dans l'organisation : de leur arrivée à leur départ, en passant par leur rémunération, leur développement et leurs conditions de travail. Elle a une double mission : <b>servir la stratégie de l'entreprise</b> (avoir les bonnes compétences au bon moment) et <b>garantir le respect du droit et des personnes</b>.</p>
+
+  <h3>D'hier à aujourd'hui</h3>
+  <p>Dans les années 1950-70, on parlait de « service du personnel » : un rôle surtout administratif (paie, contrats, discipline). Peu à peu, la fonction est devenue stratégique : gestion des talents, accompagnement du changement, marque employeur, qualité de vie au travail.</p>
+
+  <h3>Les 4 rôles du RH (modèle de Dave Ulrich)</h3>
+  <div class="grid">
+    <div class="tile"><h4>Partenaire stratégique</h4><p>Aligne les RH sur les objectifs de l'entreprise (effectifs, compétences futures).</p></div>
+    <div class="tile"><h4>Expert administratif</h4><p>Fait fonctionner les processus de façon fiable et efficace (paie, contrats, SIRH).</p></div>
+    <div class="tile"><h4>Champion des salariés</h4><p>Écoute, défend et accompagne les collaborateurs ; veille à leur engagement.</p></div>
+    <div class="tile"><h4>Agent du changement</h4><p>Accompagne les transformations : réorganisations, digitalisation, nouveaux modes de travail.</p></div>
+  </div>
+
+  <h3>Les grandes missions</h3>
+  <ul>
+    <li><b>Administration du personnel</b> : contrats, dossiers, absences, paie.</li>
+    <li><b>Recrutement & intégration</b> : attirer et accueillir les bons profils.</li>
+    <li><b>Développement des compétences</b> : formation, carrières, mobilité.</li>
+    <li><b>Rémunération & avantages</b> : politique salariale, équité.</li>
+    <li><b>Relations sociales</b> : dialogue avec les représentants du personnel.</li>
+    <li><b>Santé, sécurité, QVCT</b> : prévention des risques, bien-être.</li>
+    <li><b>Pilotage</b> : indicateurs, budget masse salariale, SIRH.</li>
+  </ul>
+
+  <h3>Qui fait quoi ?</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Métier</th><th>Rôle principal</th></tr>
+    <tr><td>DRH</td><td>Définit la politique RH, siège au comité de direction.</td></tr>
+    <tr><td>RRH (Responsable RH)</td><td>Pilote les RH d'un site ou d'un périmètre, polyvalent.</td></tr>
+    <tr><td>HRBP (HR Business Partner)</td><td>Conseille les managers d'une activité, fait le lien stratégie ↔ terrain.</td></tr>
+    <tr><td>Chargé(e) de recrutement</td><td>Gère les recrutements de A à Z.</td></tr>
+    <tr><td>Gestionnaire paie / ADP</td><td>Produit la paie et gère l'administration du personnel.</td></tr>
+    <tr><td>Chargé(e) de formation</td><td>Construit et suit le plan de développement des compétences.</td></tr>
+    <tr><td>Juriste social</td><td>Sécurise les pratiques au regard du droit du travail.</td></tr>
+  </table></div>
+
+  <div class="box"><b class="t">À retenir</b>Les managers sont aussi des acteurs RH : ce sont eux qui recrutent, évaluent et animent au quotidien. La DRH leur fournit cadre, outils et conseils.</div>
+</section>
+
+<!-- MODULE 2 -->
+<section class="module" id="m2">
+  <span class="num">Module 2</span>
+  <h2>Le cadre juridique</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> savoir d'où viennent les règles qui s'appliquent dans une entreprise et comment elles s'articulent.</div>
+
+  <h3>Les sources du droit du travail</h3>
+  <ol>
+    <li><b>Normes internationales et européennes</b> (conventions OIT, directives UE).</li>
+    <li><b>Constitution</b> (droit de grève, liberté syndicale…).</li>
+    <li><b>Loi et règlements</b> → le <b>Code du travail</b>.</li>
+    <li><b>Convention collective de branche</b> (ex. Syntec, Métallurgie, Commerce…).</li>
+    <li><b>Accords d'entreprise</b> négociés avec les syndicats ou le CSE.</li>
+    <li><b>Usages et engagements unilatéraux</b> de l'employeur.</li>
+    <li><b>Règlement intérieur</b> (obligatoire à partir de 50 salariés).</li>
+    <li><b>Contrat de travail</b>.</li>
+  </ol>
+
+  <div class="box"><b class="t">Principe de faveur… mais pas partout</b>Historiquement, en cas de conflit entre deux normes, on appliquait la plus favorable au salarié. Depuis les réformes de 2016-2017, l'<b>accord d'entreprise prime</b> sur l'accord de branche dans de nombreux domaines (ex. heures supplémentaires), sauf sur certains sujets réservés à la branche (salaires minima, classifications, égalité pro…).</div>
+
+  <h3>Les acteurs de contrôle</h3>
+  <ul>
+    <li><b>Inspection du travail</b> (rattachée aux DREETS) : contrôle, conseille, peut dresser des procès-verbaux.</li>
+    <li><b>Médecine du travail</b> (services de prévention et de santé au travail).</li>
+    <li><b>URSSAF</b> : contrôle des cotisations sociales.</li>
+    <li><b>Conseil de prud'hommes</b> : tribunal des litiges individuels employeur/salarié.</li>
+  </ul>
+
+  <div class="box warn"><b class="t">Le principe de non-discrimination</b>Aucune décision RH (recrutement, rémunération, promotion, licenciement…) ne peut reposer sur l'un des <b>plus de 25 critères</b> interdits par le Code du travail : origine, sexe, âge, état de santé, handicap, grossesse, orientation sexuelle, opinions politiques, activités syndicales, apparence physique, lieu de résidence, etc.</div>
+
+  <div class="box"><b class="t">Bon à savoir : droit local Alsace-Moselle</b>Dans le Bas-Rhin, le Haut-Rhin et la Moselle, des règles spécifiques s'appliquent : 2 jours fériés supplémentaires (Vendredi saint et 26 décembre), régime local d'assurance maladie, maintien de salaire particulier en cas d'absence.</div>
+</section>
+
+<!-- MODULE 3 -->
+<section class="module" id="m3">
+  <span class="num">Module 3</span>
+  <h2>Les contrats de travail et leur rupture</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> distinguer les types de contrats, connaître la période d'essai et les modes de rupture.</div>
+
+  <p>Un contrat de travail existe dès qu'il y a <b>3 éléments</b> : une <b>prestation de travail</b>, une <b>rémunération</b> et un <b>lien de subordination</b> (l'employeur donne des ordres, contrôle et peut sanctionner).</p>
+
+  <h3>Les principaux contrats</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Contrat</th><th>Caractéristiques</th></tr>
+    <tr><td><b>CDI</b></td><td>La forme « normale » du contrat. Durée indéterminée, peut être à temps plein ou partiel.</td></tr>
+    <tr><td><b>CDD</b></td><td>Écrit obligatoire, uniquement pour un motif précis (remplacement, accroissement temporaire d'activité, saisonnier…). Ne peut pas pourvoir durablement un emploi permanent. Durée max généralement 18 mois renouvellements compris. Indemnité de fin de contrat (10 %) dans la plupart des cas.</td></tr>
+    <tr><td><b>Intérim</b></td><td>Relation à 3 : agence d'emploi (employeur), entreprise utilisatrice, intérimaire. Mêmes motifs que le CDD.</td></tr>
+    <tr><td><b>Apprentissage</b></td><td>Contrat en alternance (formation initiale), diplôme visé, salaire en % du SMIC selon âge et année.</td></tr>
+    <tr><td><b>Professionnalisation</b></td><td>Alternance orientée qualification professionnelle.</td></tr>
+    <tr><td><b>Stage</b></td><td>Ce n'est <b>pas</b> un contrat de travail : convention tripartite école/entreprise/étudiant. Gratification obligatoire au-delà de 2 mois.</td></tr>
+  </table></div>
+
+  <h3>La période d'essai (CDI)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Catégorie</th><th>Durée max initiale</th><th>Avec renouvellement*</th></tr>
+    <tr><td>Ouvriers / employés</td><td>2 mois</td><td>4 mois</td></tr>
+    <tr><td>Agents de maîtrise / techniciens</td><td>3 mois</td><td>6 mois</td></tr>
+    <tr><td>Cadres</td><td>4 mois</td><td>8 mois</td></tr>
+  </table></div>
+  <p style="font-size:.88rem;color:var(--muted)">*Renouvellement possible une seule fois, s'il est prévu par un accord de branche et par le contrat, avec l'accord écrit du salarié. Elle doit être écrite dans le contrat pour exister.</p>
+
+  <h3>Les modes de rupture</h3>
+  <div class="grid">
+    <div class="tile"><h4>Démission</h4><p>Volonté claire et non équivoque du salarié. Préavis selon convention collective.</p></div>
+    <div class="tile"><h4>Licenciement pour motif personnel</h4><p>Faute (simple, grave, lourde) ou insuffisance professionnelle. Cause réelle et sérieuse obligatoire.</p></div>
+    <div class="tile"><h4>Licenciement économique</h4><p>Difficultés économiques, mutations technologiques, sauvegarde de la compétitivité, cessation d'activité.</p></div>
+    <div class="tile"><h4>Rupture conventionnelle</h4><p>Accord commun, entretien(s), délai de rétractation de 15 jours, homologation administrative.</p></div>
+    <div class="tile"><h4>Fin de CDD</h4><p>À l'échéance du terme, ou rupture anticipée dans des cas limités.</p></div>
+    <div class="tile"><h4>Départ / mise à la retraite</h4><p>À l'initiative du salarié ou, sous conditions d'âge, de l'employeur.</p></div>
+  </div>
+
+  <h3>La procédure de licenciement pour motif personnel</h3>
+  <ol class="steps">
+    <li><b>Convocation</b> à l'entretien préalable (lettre recommandée ou remise en main propre).</li>
+    <li><b>Entretien préalable</b> au moins 5 jours ouvrables après la convocation. Le salarié peut se faire assister.</li>
+    <li><b>Notification</b> du licenciement par lettre recommandée, au moins 2 jours ouvrables après l'entretien, avec les motifs.</li>
+    <li><b>Préavis</b> (sauf faute grave ou lourde), puis remise des documents de fin de contrat : certificat de travail, attestation France Travail, reçu pour solde de tout compte.</li>
+  </ol>
+  <div class="box warn"><b class="t">Attention</b>Une erreur de procédure ou un motif mal justifié peut entraîner une condamnation aux prud'hommes. La rigueur est essentielle.</div>
+</section>
+
+<!-- MODULE 4 -->
+<section class="module" id="m4">
+  <span class="num">Module 4</span>
+  <h2>Temps de travail et congés</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> connaître les durées légales et maximales, les repos et les congés.</div>
+
+  <div class="table-wrap"><table>
+    <tr><th>Règle</th><th>Valeur de principe</th></tr>
+    <tr><td>Durée légale hebdomadaire</td><td>35 h (au-delà : heures supplémentaires majorées)</td></tr>
+    <tr><td>Durée max quotidienne</td><td>10 h (dérogations possibles jusqu'à 12 h)</td></tr>
+    <tr><td>Durée max hebdomadaire absolue</td><td>48 h</td></tr>
+    <tr><td>Durée max moyenne</td><td>44 h sur 12 semaines consécutives</td></tr>
+    <tr><td>Repos quotidien</td><td>11 h consécutives minimum</td></tr>
+    <tr><td>Repos hebdomadaire</td><td>24 h + 11 h = 35 h consécutives</td></tr>
+    <tr><td>Pause</td><td>20 min dès 6 h de travail</td></tr>
+    <tr><td>Majoration heures sup.</td><td>25 % (8 premières), 50 % au-delà — un accord peut prévoir au minimum 10 %</td></tr>
+  </table></div>
+
+  <h3>Les aménagements courants</h3>
+  <ul>
+    <li><b>Forfait jours</b> : pour les cadres autonomes, décompte en jours (218 jours max en général) plutôt qu'en heures.</li>
+    <li><b>RTT</b> : jours de repos en compensation d'un horaire supérieur à 35 h.</li>
+    <li><b>Temps partiel</b> : minimum 24 h/semaine en principe (avec exceptions).</li>
+    <li><b>Télétravail</b> : mis en place par accord, charte ou accord individuel.</li>
+  </ul>
+
+  <h3>Les congés payés</h3>
+  <p>Chaque salarié acquiert <b>2,5 jours ouvrables par mois</b> travaillé, soit <b>30 jours ouvrables (5 semaines)</b> par an. Le congé principal doit comporter au moins 12 jours ouvrables continus entre le 1<sup>er</sup> mai et le 31 octobre.</p>
+  <div class="box"><b class="t">Jours ouvrables vs ouvrés</b><b>Ouvrables</b> = du lundi au samedi (6 jours/semaine). <b>Ouvrés</b> = jours réellement travaillés dans l'entreprise (souvent 5). 30 jours ouvrables = 25 jours ouvrés.</div>
+  <p>Autres congés : maternité, paternité et accueil de l'enfant, événements familiaux (mariage, naissance, décès…), congé parental, congé sabbatique, etc.</p>
+</section>
+
+<!-- MODULE 5 -->
+<section class="module" id="m5">
+  <span class="num">Module 5</span>
+  <h2>Administration du personnel et paie</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> connaître les formalités d'embauche, les documents obligatoires et lire un bulletin de paie.</div>
+
+  <h3>Les formalités d'embauche</h3>
+  <ul class="check">
+    <li><b>DPAE</b> (Déclaration préalable à l'embauche) à l'URSSAF, avant la prise de poste.</li>
+    <li>Inscription au <b>registre unique du personnel</b>.</li>
+    <li>Rédaction et signature du <b>contrat de travail</b>.</li>
+    <li><b>Visite d'information et de prévention</b> (médecine du travail).</li>
+    <li>Affiliation à la <b>mutuelle</b> d'entreprise et à la prévoyance si prévue.</li>
+    <li>Constitution du <b>dossier salarié</b> (dans le respect du RGPD).</li>
+  </ul>
+
+  <h3>Le bulletin de paie, du brut au net</h3>
+  <ol class="steps">
+    <li><b>Salaire de base</b> + heures supplémentaires + primes + avantages en nature = <b>salaire brut</b>.</li>
+    <li>– <b>Cotisations salariales</b> (santé, retraite, chômage, CSG/CRDS…) = <b>net à payer avant impôt</b>.</li>
+    <li>– <b>Prélèvement à la source</b> de l'impôt sur le revenu = <b>net versé</b> au salarié.</li>
+    <li>L'employeur paie en plus des <b>cotisations patronales</b> : brut + patronales = <b>coût employeur</b> (super brut).</li>
+  </ol>
+  <div class="formula">Coût employeur ≈ Brut × 1,4 à 1,45 &nbsp;&nbsp;|&nbsp;&nbsp; Net ≈ Brut × 0,77 à 0,80 (ordres de grandeur, non-cadre)</div>
+
+  <h3>La DSN</h3>
+  <p>La <b>Déclaration Sociale Nominative</b> est transmise chaque mois à partir du logiciel de paie. Elle remplace la plupart des anciennes déclarations sociales et alimente les organismes (URSSAF, retraite, impôts, France Travail…).</p>
+
+  <div class="box"><b class="t">RGPD et données RH</b>Les données des salariés sont des données personnelles : ne collecter que le nécessaire, limiter les accès, fixer des durées de conservation, sécuriser les fichiers. Certaines données (santé, syndicales) sont particulièrement sensibles.</div>
+</section>
+
+<!-- MODULE 6 -->
+<section class="module" id="m6">
+  <span class="num">Module 6</span>
+  <h2>Recrutement et intégration</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> maîtriser les étapes d'un recrutement réussi et d'un bon onboarding.</div>
+
+  <h3>Le processus de recrutement</h3>
+  <ol class="steps">
+    <li><b>Analyse du besoin</b> : remplacement ou création ? Quel budget ? Quelles compétences ?</li>
+    <li><b>Fiche de poste et profil</b> : missions, compétences techniques (hard skills) et comportementales (soft skills).</li>
+    <li><b>Sourcing</b> : annonce (job boards, LinkedIn, site carrière), cooptation, chasse, écoles, mobilité interne.</li>
+    <li><b>Présélection</b> : tri des CV, entretien téléphonique.</li>
+    <li><b>Entretiens et évaluations</b> : entretien structuré, mise en situation, tests.</li>
+    <li><b>Décision et prise de références</b> (avec l'accord du candidat).</li>
+    <li><b>Proposition</b> : offre écrite, négociation, promesse d'embauche.</li>
+    <li><b>Réponse aux candidats non retenus</b> : une bonne pratique pour la marque employeur.</li>
+  </ol>
+
+  <h3>La méthode STAR pour les entretiens</h3>
+  <div class="grid">
+    <div class="tile"><h4>S — Situation</h4><p>Quel était le contexte ?</p></div>
+    <div class="tile"><h4>T — Tâche</h4><p>Quel était votre objectif ?</p></div>
+    <div class="tile"><h4>A — Action</h4><p>Qu'avez-vous fait concrètement ?</p></div>
+    <div class="tile"><h4>R — Résultat</h4><p>Qu'est-ce que cela a donné ?</p></div>
+  </div>
+
+  <div class="box warn"><b class="t">Questions interdites</b>On ne peut poser que des questions en lien direct avec le poste et les compétences. Exemples interdits : « Avez-vous des enfants ? », « Êtes-vous enceinte ? », « Quelle est votre religion ? », « Êtes-vous syndiqué ? ».</div>
+
+  <h3>L'intégration (onboarding)</h3>
+  <p>Une grande partie des départs précoces s'explique par une intégration ratée. Un bon onboarding se prépare <b>avant</b> l'arrivée :</p>
+  <ul>
+    <li><b>Pré-boarding</b> : message de bienvenue, matériel et accès prêts le jour J.</li>
+    <li><b>Jour 1</b> : accueil, présentation de l'équipe, visite, livret d'accueil.</li>
+    <li><b>Premières semaines</b> : parcours de formation, <b>parrain/marraine</b>, points réguliers avec le manager.</li>
+    <li><b>Fin de période d'essai</b> : bilan formel, <b>rapport d'étonnement</b> du nouvel arrivant.</li>
+  </ul>
+  <p><b>Marque employeur</b> : l'image de l'entreprise en tant qu'employeur, auprès des candidats et des salariés. Elle se construit par les avis en ligne, la qualité des réponses aux candidats, la communication et surtout la réalité vécue en interne.</p>
+</section>
+
+<!-- MODULE 7 -->
+<section class="module" id="m7">
+  <span class="num">Module 7</span>
+  <h2>Développement des compétences</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> comprendre la formation, les entretiens et la gestion prévisionnelle des emplois.</div>
+
+  <h3>Les outils de la formation</h3>
+  <ul>
+    <li><b>Plan de développement des compétences</b> : ensemble des formations décidées par l'employeur. L'employeur a une obligation d'<b>adaptation</b> des salariés à leur poste.</li>
+    <li><b>CPF (Compte personnel de formation)</b> : crédité en euros chaque année, utilisé à l'initiative du salarié.</li>
+    <li><b>Alternance</b>, <b>VAE</b> (validation des acquis de l'expérience), <b>bilan de compétences</b>, <b>projet de transition professionnelle</b>.</li>
+  </ul>
+
+  <h3>Deux entretiens à ne pas confondre</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Entretien professionnel</th><th>Entretien annuel d'évaluation</th></tr>
+    <tr><td>Obligatoire ?</td><td>Oui, pour tous</td><td>Non (mais très répandu)</td></tr>
+    <tr><td>Fréquence</td><td>Tous les 2 ans + état des lieux récapitulatif tous les 6 ans</td><td>En général chaque année</td></tr>
+    <tr><td>Objet</td><td>Perspectives d'évolution, formation, employabilité</td><td>Bilan des objectifs et de la performance</td></tr>
+  </table></div>
+
+  <h3>La GEPP</h3>
+  <p>La <b>Gestion des Emplois et des Parcours Professionnels</b> (ex-GPEC) consiste à anticiper les besoins futurs en compétences et à agir dès maintenant : recrutement, formation, mobilité, reconversion. Elle fait l'objet d'une négociation obligatoire dans les entreprises d'au moins 300 salariés.</p>
+  <div class="formula">Compétences nécessaires demain − Compétences disponibles aujourd'hui = Écarts à combler</div>
+
+  <div class="box ok"><b class="t">Le modèle 70-20-10</b>On apprend environ 70 % en situation de travail, 20 % au contact des autres (mentorat, feedback) et 10 % en formation formelle. Un bon plan combine les trois.</div>
+</section>
+
+<!-- MODULE 8 -->
+<section class="module" id="m8">
+  <span class="num">Module 8</span>
+  <h2>Rémunération et avantages</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> connaître les composantes de la rémunération globale et les règles d'équité.</div>
+
+  <h3>La rémunération globale</h3>
+  <div class="grid">
+    <div class="tile"><h4>Fixe</h4><p>Salaire de base, lié au poste, au niveau de classification et au marché. Jamais inférieur au SMIC ni aux minima de branche.</p></div>
+    <div class="tile"><h4>Variable individuel</h4><p>Primes sur objectifs, commissions, bonus.</p></div>
+    <div class="tile"><h4>Épargne salariale</h4><p><b>Participation</b> (obligatoire à partir de 50 salariés), <b>intéressement</b> (facultatif), PEE, PER collectif.</p></div>
+    <div class="tile"><h4>Périphériques</h4><p>Mutuelle (obligatoire), titres-restaurant, véhicule, avantages CSE, télétravail, etc.</p></div>
+  </div>
+
+  <h3>Construire une politique salariale</h3>
+  <ul>
+    <li><b>Équité interne</b> : salaires cohérents entre postes comparables (pesée des postes, grilles).</li>
+    <li><b>Compétitivité externe</b> : comparaison au marché (enquêtes de rémunération).</li>
+    <li><b>Maîtrise de la masse salariale</b> : budget d'augmentations, effet noria, GVT (glissement vieillesse technicité).</li>
+    <li><b>Reconnaissance</b> de la performance et de l'engagement.</li>
+  </ul>
+
+  <div class="box"><b class="t">Égalité femmes-hommes</b>Le principe « à travail égal, salaire égal » est obligatoire. Les entreprises d'au moins 50 salariés publient chaque année un <b>Index de l'égalité professionnelle</b>. La directive européenne sur la transparence salariale renforce ces obligations (information sur les fourchettes de salaires, interdiction de demander l'historique salarial au candidat…).</div>
+</section>
+
+<!-- MODULE 9 -->
+<section class="module" id="m9">
+  <span class="num">Module 9</span>
+  <h2>Dialogue social, santé et QVCT</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> connaître les instances représentatives et les obligations de santé-sécurité.</div>
+
+  <h3>Les représentants du personnel</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Effectif</th><th>Obligation</th></tr>
+    <tr><td>≥ 11 salariés</td><td><b>CSE</b> (Comité social et économique) : réclamations individuelles et collectives, santé-sécurité.</td></tr>
+    <tr><td>≥ 50 salariés</td><td>CSE aux attributions élargies : consultations (orientations stratégiques, situation économique, politique sociale), budget de fonctionnement et des activités sociales et culturelles, <b>BDESE</b>. Possibilité de délégués syndicaux.</td></tr>
+    <tr><td>≥ 300 salariés</td><td>Commission santé, sécurité et conditions de travail (CSSCT) obligatoire, négociation GEPP.</td></tr>
+  </table></div>
+  <p>Les <b>délégués syndicaux</b> négocient les accords collectifs, notamment lors des <b>négociations obligatoires</b> (rémunération, temps de travail, partage de la valeur ; égalité pro et QVCT…).</p>
+  <div class="box warn"><b class="t">Le délit d'entrave</b>Empêcher le fonctionnement normal du CSE ou l'exercice du droit syndical est une infraction pénale.</div>
+
+  <h3>Santé et sécurité</h3>
+  <p>L'employeur a une <b>obligation de sécurité</b> : il doit prévenir les risques, informer, former et adapter le travail. Outil central : le <b>DUERP</b> (Document unique d'évaluation des risques professionnels), obligatoire dès le 1<sup>er</sup> salarié et mis à jour régulièrement.</p>
+  <ul>
+    <li><b>Risques physiques</b> : chutes, machines, produits chimiques, troubles musculo-squelettiques.</li>
+    <li><b>Risques psychosociaux (RPS)</b> : stress, épuisement professionnel, harcèlement moral ou sexuel, violences.</li>
+    <li><b>Accidents du travail et maladies professionnelles</b> : déclaration à la CPAM sous 48 h pour un accident.</li>
+  </ul>
+
+  <h3>QVCT</h3>
+  <p>La <b>Qualité de vie et des conditions de travail</b> regroupe tout ce qui permet de bien travailler : contenu du travail, management, équilibre vie pro/vie perso, <b>droit à la déconnexion</b>, télétravail, environnement physique, reconnaissance.</p>
+</section>
+
+<!-- MODULE 10 -->
+<section class="module" id="m10">
+  <span class="num">Module 10</span>
+  <h2>Piloter les RH : SIRH et indicateurs</h2>
+  <div class="objectifs"><strong>Objectifs :</strong> savoir calculer et interpréter les indicateurs RH clés.</div>
+
+  <h3>Le SIRH</h3>
+  <p>Le <b>Système d'Information RH</b> regroupe les logiciels RH : base salariés (core HR), paie, gestion des temps, recrutement (ATS), formation, entretiens, portail salarié. Exemples : Workday, SAP SuccessFactors, Lucca, PayFit, Cegid… Pour un profil cyber, le SIRH est un enjeu majeur : il contient des données personnelles très sensibles (identité, salaires, IBAN, santé) et doit être protégé (gestion des droits d'accès, journalisation, chiffrement, hébergement conforme).</p>
+
+  <h3>Les indicateurs incontournables</h3>
+  <p><b>Taux de turnover</b> (rotation du personnel)</p>
+  <div class="formula">[(Départs + Arrivées) ÷ 2] ÷ Effectif moyen × 100</div>
+  <p><b>Taux d'absentéisme</b></p>
+  <div class="formula">Heures d'absence ÷ Heures théoriques travaillées × 100</div>
+  <p><b>Effectif en ETP</b> (équivalent temps plein)</p>
+  <div class="formula">Un salarié à 80 % = 0,8 ETP ; présent 6 mois sur 12 à temps plein = 0,5 ETP</div>
+  <p><b>Autres indicateurs</b> : coût et délai moyen de recrutement, taux de départ en période d'essai, nombre d'heures de formation par salarié, taux d'accès à la formation, pyramide des âges, ancienneté moyenne, taux de fréquence des accidents du travail, écart salarial F/H, eNPS (satisfaction des salariés).</p>
+
+  <div class="box ok"><b class="t">Interpréter, pas seulement calculer</b>Un turnover élevé n'est pas forcément mauvais (secteur, saisonnalité). Il faut toujours comparer : dans le temps, par service, par rapport au secteur, et chercher les causes (entretiens de départ, enquêtes).</div>
+</section>
+
+<!-- QUIZ -->
+<section class="module" id="quiz">
+  <span class="num">Évaluation</span>
+  <h2>Quiz final</h2>
+  <p>10 questions pour vérifier tes acquis. Coche une réponse par question puis valide.</p>
+  <form id="quizForm"></form>
+  <div style="margin-top:14px">
+    <button type="button" id="checkBtn">Valider mes réponses</button>
+    <button type="button" class="sec" id="resetBtn">Recommencer</button>
+    <span id="score"></span>
+  </div>
+</section>
+
+<!-- GLOSSAIRE -->
+<section class="module" id="glossaire">
+  <span class="num">Ressource</span>
+  <h2>Glossaire RH</h2>
+  <dl class="gloss">
+    <dt>BDESE</dt><dd>Base de données économiques, sociales et environnementales mise à disposition du CSE.</dd>
+    <dt>CCN</dt><dd>Convention collective nationale de branche.</dd>
+    <dt>CPF</dt><dd>Compte personnel de formation.</dd>
+    <dt>CSE</dt><dd>Comité social et économique, l'instance représentative du personnel.</dd>
+    <dt>DPAE</dt><dd>Déclaration préalable à l'embauche.</dd>
+    <dt>DSN</dt><dd>Déclaration sociale nominative, mensuelle.</dd>
+    <dt>DUERP</dt><dd>Document unique d'évaluation des risques professionnels.</dd>
+    <dt>ETP</dt><dd>Équivalent temps plein.</dd>
+    <dt>GEPP</dt><dd>Gestion des emplois et des parcours professionnels (ex-GPEC).</dd>
+    <dt>GVT</dt><dd>Glissement vieillesse technicité : hausse naturelle de la masse salariale due à l'ancienneté et aux promotions.</dd>
+    <dt>HRBP</dt><dd>HR Business Partner, RH conseil des managers d'une activité.</dd>
+    <dt>NAO</dt><dd>Négociations annuelles obligatoires (ancien nom courant des négociations obligatoires).</dd>
+    <dt>Onboarding</dt><dd>Processus d'intégration d'un nouveau salarié.</dd>
+    <dt>QVCT</dt><dd>Qualité de vie et des conditions de travail.</dd>
+    <dt>RPS</dt><dd>Risques psychosociaux.</dd>
+    <dt>SIRH</dt><dd>Système d'information des ressources humaines.</dd>
+    <dt>Turnover</dt><dd>Taux de rotation du personnel.</dd>
+    <dt>VAE</dt><dd>Validation des acquis de l'expérience.</dd>
+  </dl>
+</section>
+
+<section class="module">
+  <span class="num">Pour aller plus loin</span>
+  <h2>Ressources fiables</h2>
+  <ul>
+    <li><b>Légifrance</b> : texte officiel du Code du travail et des conventions collectives.</li>
+    <li><b>Service-public.fr</b> (espace Professionnels) : fiches pratiques à jour.</li>
+    <li><b>Ministère du Travail</b> (travail-emploi.gouv.fr) : guides, simulateurs, code du travail numérique.</li>
+    <li><b>URSSAF</b> : taux de cotisations et barèmes de l'année.</li>
+    <li><b>INRS</b> : prévention des risques professionnels.</li>
+    <li><b>CNIL</b> : protection des données des salariés.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  Cours d'initiation à visée pédagogique, basé sur le droit du travail français (hors Suisse et autres pays). Les seuils et montants évoluent : vérifie toujours sur les sources officielles avant toute décision.
+</footer>
+
+<script>
+const questions = [
+  {q:"Quels sont les 3 éléments qui caractérisent un contrat de travail ?",
+   a:["Un écrit, une signature, une date","Une prestation de travail, une rémunération, un lien de subordination","Un CDI, une convention collective, un règlement intérieur"],c:1,
+   e:"Le lien de subordination (pouvoir de direction, de contrôle et de sanction) est l'élément décisif."},
+  {q:"Quelle est la durée maximale initiale de la période d'essai d'un cadre en CDI ?",
+   a:["2 mois","3 mois","4 mois"],c:2,
+   e:"4 mois, renouvelable une fois (8 mois max) si un accord de branche le prévoit."},
+  {q:"À partir de quel effectif un CSE doit-il être mis en place ?",
+   a:["11 salariés","20 salariés","50 salariés"],c:0,
+   e:"Le CSE est obligatoire dès 11 salariés (pendant 12 mois consécutifs). Ses attributions s'élargissent à 50."},
+  {q:"Combien de jours ouvrables de congés payés un salarié à temps plein acquiert-il par an ?",
+   a:["25 jours ouvrables","30 jours ouvrables","35 jours ouvrables"],c:1,
+   e:"2,5 jours ouvrables × 12 mois = 30 jours ouvrables, soit 5 semaines (équivalent de 25 jours ouvrés)."},
+  {q:"Quelle formalité doit être faite AVANT la prise de poste d'un nouveau salarié ?",
+   a:["La DSN","La DPAE","Le bilan social"],c:1,
+   e:"La déclaration préalable à l'embauche se fait auprès de l'URSSAF avant l'arrivée du salarié."},
+  {q:"Quel est le délai minimum entre la convocation et l'entretien préalable au licenciement ?",
+   a:["2 jours ouvrables","5 jours ouvrables","15 jours calendaires"],c:1,
+   e:"5 jours ouvrables minimum. La lettre de licenciement est ensuite envoyée au moins 2 jours ouvrables après l'entretien."},
+  {q:"L'entretien professionnel doit avoir lieu :",
+   a:["Tous les ans","Tous les 2 ans","Uniquement à l'embauche"],c:1,
+   e:"Tous les 2 ans, avec un état des lieux récapitulatif tous les 6 ans."},
+  {q:"Quelle question est interdite en entretien de recrutement ?",
+   a:["Pouvez-vous me décrire un projet dont vous êtes fier ?","Avez-vous l'intention d'avoir des enfants ?","Quelles sont vos prétentions salariales ?"],c:1,
+   e:"La situation familiale et la grossesse font partie des critères de discrimination interdits."},
+  {q:"Quel document recense les risques professionnels de l'entreprise ?",
+   a:["Le DUERP","Le registre unique du personnel","La BDESE"],c:0,
+   e:"Le Document unique d'évaluation des risques professionnels est obligatoire dès le 1er salarié."},
+  {q:"Une entreprise a eu 10 départs et 14 arrivées pour un effectif moyen de 120. Son turnover est de :",
+   a:["10 %","20 %","8,3 %"],c:0,
+   e:"[(10 + 14) ÷ 2] ÷ 120 × 100 = 12 ÷ 120 × 100 = 10 %."}
+];
+const form = document.getElementById('quizForm');
+questions.forEach((item,i)=>{
+  const div=document.createElement('div');div.className='q';div.id='q'+i;
+  let html=`<p class="qt">${i+1}. ${item.q}</p>`;
+  item.a.forEach((ans,j)=>{html+=`<label><input type="radio" name="q${i}" value="${j}">${ans}</label>`;});
+  html+=`<div class="expl">💡 ${item.e}</div>`;
+  div.innerHTML=html;form.appendChild(div);
+});
+document.getElementById('checkBtn').onclick=()=>{
+  let s=0;
+  questions.forEach((item,i)=>{
+    const box=document.getElementById('q'+i);
+    const labels=box.querySelectorAll('label');
+    const sel=form.querySelector(`input[name="q${i}"]:checked`);
+    labels.forEach(l=>l.classList.remove('good','bad'));
+    labels[item.c].classList.add('good');
+    if(sel){ if(+sel.value===item.c) s++; else labels[+sel.value].classList.add('bad'); }
+    box.classList.add('done');
+  });
+  const msg = s>=8?" — Excellent !":s>=5?" — Bien, relis les modules concernés.":" — Reprends le cours tranquillement.";
+  document.getElementById('score').textContent=`Score : ${s}/${questions.length}${msg}`;
+};
+document.getElementById('resetBtn').onclick=()=>{
+  form.reset();
+  document.querySelectorAll('.q').forEach(b=>{b.classList.remove('done');b.querySelectorAll('label').forEach(l=>l.classList.remove('good','bad'));});
+  document.getElementById('score').textContent='';
+};
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progress').style.width=p+'%';
+});
+</script>
+</body>
+</html>
