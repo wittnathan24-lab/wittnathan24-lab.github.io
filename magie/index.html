@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Anthony Meisburger — Magicien en Alsace | Spectacle &amp; close-up</title>
+  <meta name="description" content="Anthony Meisburger, magicien depuis plus de 25 ans à Village-Neuf en Alsace. Spectacles, close-up et magie pour enfants, mariages, entreprises et collectivités, en France et en Suisse.">
+  <meta name="theme-color" content="#0d090a">
+  <meta property="og:title" content="Anthony Meisburger — Magicien en Alsace">
+  <meta property="og:image" content="images/anthony.webp">
+  <link rel="icon" href="monogram.svg">
+  <link rel="alternate" hreflang="de" href="?lang=de">
+  <link rel="preload" href="fonts/serif.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/italic.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="images/anthony.webp" as="image">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="albums.js"></script>
+  <script defer src="messages.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-de="Zum Inhalt">Aller au contenu</a>
+  <header id="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#accueil" aria-label="Anthony Meisburger"><img src="monogram.svg" width="79" height="62" alt="AM"></a>
+      <nav id="menu" aria-label="Navigation">
+        <a class="active" href="#accueil" data-de="Startseite">Accueil</a>
+        <a href="#prestations" data-de="Angebot">Prestations</a>
+        <a href="#photos" data-de="Fotos">Photos</a>
+        <a href="#videos" data-de="Videos">Vidéos</a>
+        <a href="#livre-d-or" data-de="Gästebuch">Livre d’or</a>
+      </nav>
+      <div class="bar-actions">
+        <div class="lang">
+          <button type="button" class="lang-btn" aria-expanded="false" aria-controls="languages" aria-label="Langue" data-aria-de="Sprache"><i data-icon="globe"></i><span>FR</span><i data-icon="down"></i></button>
+          <div class="languages" id="languages" hidden>
+            <a lang="fr" href="?lang=fr">Français</a><a lang="de" href="?lang=de">Deutsch</a>
+          </div>
+        </div>
+        <a class="button contact-link" href="#contact"><i data-icon="mail"></i><span data-de="Kontakt">Contact</span></a>
+        <button class="burger" aria-controls="menu" aria-expanded="false" aria-label="Menu" data-aria-de="Menü"><i data-icon="menu"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="accueil" aria-labelledby="name">
+      <div class="backdrop" aria-hidden="true">
+        <img class="slide active" src="images/anthony.webp" fetchpriority="high" alt="">
+        <img class="slide" src="images/album/96.webp" fetchpriority="low" alt="">
+        <img class="slide" src="images/album/100.webp" fetchpriority="low" alt="">
+        <div class="shadows"></div>
+        <div class="motes"></div>
+      </div>
+      <div class="wrap hero-inner">
+        <div class="hero-text">
+          <div class="eyebrow"><span class="flourish"></span><span data-de="Zauberer im Elsass">Magicien en Alsace</span></div>
+          <h1 id="name">Anthony <em>Meisburger</em></h1>
+          <p data-de="Seit über 25 Jahren verzaubere ich Ihre Gäste bei Hochzeiten, Firmenfeiern und privaten Festen.">Depuis plus de 25 ans, je fais vivre la magie au cœur de vos mariages, soirées d’entreprise et événements privés.</p>
+          <div class="cta">
+            <button type="button" class="button primary" data-quote><i data-icon="calendar"></i><span data-de="Angebot anfragen">Demander un devis</span></button>
+            <button type="button" class="trailer" data-video="0"><span class="play"><i data-icon="play"></i></span><span data-de="Video ansehen">Voir la vidéo</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="wrap hero-foot">
+        <div class="region"><i data-icon="pin"></i><span data-de="Elsass, Schweiz und Umgebung">Alsace, Suisse &amp; régions voisines</span></div>
+        <a class="scroll" href="#prestations" aria-label="Découvrir mes prestations" data-aria-de="Mein Angebot entdecken"><span></span></a>
+        <div class="slide-controls">
+          <div class="progress" aria-live="polite"><span>01</span><div class="rail"></div>03</div>
+          <button type="button" class="circle" data-move="-1" aria-label="Photo précédente" data-aria-de="Vorheriges Foto"><i data-icon="prev"></i></button>
+          <button type="button" class="circle" data-move="1" aria-label="Photo suivante" data-aria-de="Nächstes Foto"><i data-icon="next"></i></button>
+        </div>
+      </div>
+    </section>
+    <section class="paper section" id="prestations">
+      <div class="wrap">
+        <div class="head-row">
+          <div><div class="eyebrow"><span class="flourish"></span><span data-de="Mein Angebot">Mes prestations</span></div>
+            <h2><span data-de="Magie für">La magie pour</span> <em data-de="jeden Anlass">tous les publics</em></h2>
+          </div>
+          <button class="text-btn" data-poster="book"><i data-icon="book"></i><span data-de="Broschüre ansehen">Voir la plaquette</span></button>
+        </div>
+        <div id="program"></div>
+        <div class="audiences">
+          <p data-de="Hochzeiten, Geburtstage, Firmenfeiern, Schulen, Gemeinden und Vereine. Gemeinsam finden wir die passende Show für Ihre Gäste.">Mariages, anniversaires, fêtes d’entreprise, écoles, communes et associations. Ensemble, choisissons la formule qui convient à vos invités.</p>
+          <button class="text-btn" data-quote><i data-icon="calendar"></i><span data-de="Meine Veranstaltung planen">Parler de mon événement</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="section media" id="photos">
+      <div class="wrap">
+        <div class="head-row">
+          <div><div class="eyebrow"><span class="flourish"></span><span data-de="Galerie">Galerie</span></div>
+            <h2><span data-de="Augenblicke">Instants</span> <em data-de="voller Magie">de magie</em></h2>
+          </div>
+          <div class="media-switch">
+            <a href="#photos" class="active" data-de="Fotos">Photos</a>
+            <a href="#videos" data-de="Videos">Vidéos</a>
+          </div>
+        </div>
+        <div id="gallery"></div>
+        <div class="show-all"><button class="button secondary" id="all-photos"><i data-icon="grid"></i><span data-de="Alle Fotos ansehen">Voir toutes les photos</span></button></div>
+      </div>
+    </section>
+    <section class="paper section" id="livre-d-or">
+      <div class="wrap reviews">
+        <div class="about-pic"><img src="images/album/82.webp" loading="lazy" alt="Anthony Meisburger" width="600" height="700"></div>
+        <div class="testimonials">
+          <div class="eyebrow"><span class="flourish"></span><span data-de="Gästebuch">Livre d’or</span></div>
+          <h2><span data-de="Über 600">Plus de 600</span> <em data-de="Einträge">témoignages</em></h2>
+          <div class="review" aria-live="polite">
+            <blockquote></blockquote>
+            <p class="attribution"></p>
+          </div>
+          <div class="nav-quotes">
+            <button class="circle" data-review="-1" aria-label="Témoignage précédent" data-aria-de="Vorheriger Eintrag"><i data-icon="prev"></i></button>
+            <button class="circle" data-review="1" aria-label="Témoignage suivant" data-aria-de="Nächster Eintrag"><i data-icon="next"></i></button>
+            <button class="text-btn" id="all-reviews" data-de="Gästebuch lesen">Lire le livre d’or</button>
+          </div>
+          <a class="leave text-btn" href="https://www.anthony-magie.com/livredor/#guestbookpost_name" target="_blank" rel="noopener"><i data-icon="pen"></i><span data-de="Eintrag schreiben">Laisser un message</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="contact section" id="contact">
+      <div class="wrap contact-inner">
+        <div>
+          <div class="eyebrow"><span class="flourish"></span><span data-de="Kontakt">Contact</span></div>
+          <h2><span data-de="Erzählen Sie mir">Parlons de</span><br><em data-de="von Ihrem Fest">votre événement</em></h2>
+          <p data-de="Ich bin in Village-Neuf zu Hause und trete im ganzen Elsass auf, besonders in Mulhouse, Saint-Louis und Colmar, sowie in der Schweiz und in den Nachbarregionen.">Basé à Village-Neuf, je me déplace dans tout le Haut-Rhin et en Alsace, notamment à Mulhouse, Saint-Louis et Colmar, ainsi qu’en Suisse et dans les régions voisines.</p>
+          <button class="button primary" data-quote><i data-icon="calendar"></i><span data-de="Angebot anfragen">Demander un devis</span></button>
+        </div>
+        <div class="contact-list">
+          <a href="tel:+33686698825"><i data-icon="phone"></i><span data-de="+33 6 86 69 88 25">06 86 69 88 25</span></a>
+          <a href="mailto:anthony.magie@laposte.net"><i data-icon="mail"></i>anthony.magie@laposte.net</a>
+          <a href="https://www.facebook.com/anthony.magie" target="_blank" rel="noopener"><i data-icon="facebook"></i><span data-de="Auf Facebook folgen">Me suivre sur Facebook</span></a>
+        </div>
+      </div>
+    </section>
+    <aside class="closing"><div class="wrap"><span class="star"></span><p data-de="„Die Magie liegt nicht nur in den Händen des Zauberers, sondern auch in den Augen der Zuschauer.“">« La magie ne se trouve pas uniquement dans les mains du magicien, mais aussi dans les yeux des spectateurs. »</p></div></aside>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#accueil"><img src="monogram.svg" width="68" height="50" alt="Anthony Meisburger"></a>
+      <p>© 2026 Anthony Meisburger<span> · </span>SIRET 538 596 966 00019</p>
+      <button data-poster="flyer" data-de="Plakat">Affiche</button>
+      <button data-poster="book" data-de="Broschüre">Plaquette</button>
+      <button id="legal" data-de="Impressum">Mentions légales</button>
+    </div>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <dialog id="viewer" aria-label="Visionneuse" data-aria-de="Medienanzeige"></dialog>
+</body>
+</html>
